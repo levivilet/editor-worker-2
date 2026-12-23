@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: read
+  id-token: write
+  pages: write
 
 concurrency:
   group: pages
@@ -72,10 +74,6 @@ jobs:
 
   deploy:
     needs: ci
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
